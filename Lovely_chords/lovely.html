@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Love 💖</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Playfair+Display:wght@900&display=swap"
+        rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            overflow: hidden;
+            height: 100vh;
+            width: 100vw;
+            background: #0a0010;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            font-family: 'Dancing Script', cursive;
+        }
+
+        /* ===== Aurora Gradient Background ===== */
+        .aurora {
+            position: fixed;
+            inset: 0;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .aurora-blob {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px);
+            opacity: 0.35;
+            animation: drift 12s ease-in-out infinite alternate;
+        }
+
+        .aurora-blob:nth-child(1) {
+            width: 60vw;
+            height: 60vw;
+            background: radial-gradient(circle, #ff2a6d, transparent 70%);
+            top: -20%;
+            left: -10%;
+            animation-duration: 14s;
+        }
+
+        .aurora-blob:nth-child(2) {
+            width: 50vw;
+            height: 50vw;
+            background: radial-gradient(circle, #b020f0, transparent 70%);
+            top: 30%;
+            right: -10%;
+            animation-duration: 10s;
+        }
+
+        .aurora-blob:nth-child(3) {
+            width: 45vw;
+            height: 45vw;
+            background: radial-gradient(circle, #ff6ec7, transparent 70%);
+            bottom: -15%;
+            left: 20%;
+            animation-duration: 16s;
+        }
+
+        .aurora-blob:nth-child(4) {
+            width: 35vw;
+            height: 35vw;
+            background: radial-gradient(circle, #ff0055, transparent 70%);
+            top: 10%;
+            right: 25%;
+            animation-duration: 8s;
+        }
+
+        @keyframes drift {
+            0% {
+                transform: translate(0, 0) scale(1);
+            }
+
+            100% {
+                transform: translate(5vw, 4vh) scale(1.15);
+            }
+        }
+
+        /* ===== Canvas for Hearts & Sparkles ===== */
+        canvas {
+            position: fixed;
+            inset: 0;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        /* ===== Center Content ===== */
+        .center-wrapper {
+            position: relative;
+            z-index: 10;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 16px;
+        }
+
+        /* Animated heart icon */
+        .big-heart {
+            font-size: clamp(60px, 15vw, 120px);
+            animation: heartbeat 1.2s ease-in-out infinite;
+            filter: drop-shadow(0 0 20px #ff2a6d) drop-shadow(0 0 50px #ff0044);
+            line-height: 1;
+        }
+
+        @keyframes heartbeat {
+
+            0%,
+            100% {
+                transform: scale(1);
+            }
+
+            14% {
+                transform: scale(1.18);
+            }
+
+            28% {
+                transform: scale(1);
+            }
+
+            42% {
+                transform: scale(1.12);
+            }
+
+            70% {
+                transform: scale(1);
+            }
+        }
+
+        /* Main title */
+        .main-title {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2.5rem, 10vw, 6rem);
+            font-weight: 900;
+            background: linear-gradient(135deg, #ff6ec7, #ff2a6d, #ffb3d9, #ff0066);
+            background-size: 300% 300%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: gradientShift 4s ease infinite, titleFloat 3s ease-in-out infinite;
+            text-shadow: none;
+            letter-spacing: 2px;
+        }
+
+        @keyframes gradientShift {
+            0% {
+                background-position: 0% 50%;
+            }
+
+            50% {
+                background-position: 100% 50%;
+            }
+
+            100% {
+                background-position: 0% 50%;
+            }
+        }
+
+        @keyframes titleFloat {
+
+            0%,
+            100% {
+                transform: translateY(0px);
+            }
+
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+
+        /* Subtitle */
+        .subtitle {
+            font-family: 'Dancing Script', cursive;
+            font-size: clamp(1.2rem, 4vw, 2.2rem);
+            color: rgba(255, 200, 220, 0.9);
+            animation: subtitleFade 4s ease-in-out infinite;
+            letter-spacing: 2px;
+        }
+
+        @keyframes subtitleFade {
+
+            0%,
+            100% {
+                opacity: 0.7;
+                transform: translateY(0);
+            }
+
+            50% {
+                opacity: 1;
+                transform: translateY(-5px);
+            }
+        }
+
+        /* Glowing ring */
+        .glow-ring {
+            position: absolute;
+            width: clamp(260px, 55vw, 500px);
+            height: clamp(260px, 55vw, 500px);
+            border-radius: 50%;
+            border: 2px solid rgba(255, 42, 109, 0.3);
+            animation: ringPulse 3s ease-in-out infinite;
+            pointer-events: none;
+        }
+
+        .glow-ring::before,
+        .glow-ring::after {
+            content: '';
+            position: absolute;
+            inset: -12px;
+            border-radius: 50%;
+            border: 1px solid rgba(255, 110, 199, 0.2);
+            animation: ringPulse 3s ease-in-out infinite reverse;
+        }
+
+        .glow-ring::after {
+            inset: -24px;
+            border-color: rgba(255, 42, 109, 0.1);
+        }
+
+        @keyframes ringPulse {
+
+            0%,
+            100% {
+                transform: scale(1);
+                opacity: 0.5;
+            }
+
+            50% {
+                transform: scale(1.05);
+                opacity: 1;
+            }
+        }
+
+        /* Floating emojis */
+        .float-emoji {
+            position: fixed;
+            font-size: clamp(1rem, 2.5vw, 1.8rem);
+            pointer-events: none;
+            z-index: 2;
+            animation: floatUp linear forwards;
+            opacity: 0;
+        }
+
+        @keyframes floatUp {
+            0% {
+                transform: translateY(0) rotate(0deg);
+                opacity: 1;
+            }
+
+            100% {
+                transform: translateY(-95vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* Bottom message */
+        .bottom-msg {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 10;
+            font-family: 'Dancing Script', cursive;
+            font-size: clamp(1rem, 3vw, 1.6rem);
+            color: rgba(255, 200, 220, 0.85);
+            text-align: center;
+            animation: msgGlow 2.5s ease-in-out infinite;
+            letter-spacing: 1px;
+            white-space: nowrap;
+        }
+
+        @keyframes msgGlow {
+
+            0%,
+            100% {
+                text-shadow: 0 0 10px rgba(255, 42, 109, 0.5);
+            }
+
+            50% {
+                text-shadow: 0 0 25px rgba(255, 42, 109, 0.9), 0 0 50px rgba(255, 110, 199, 0.6);
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Aurora Background -->
+    <div class="aurora">
+        <div class="aurora-blob"></div>
+        <div class="aurora-blob"></div>
+        <div class="aurora-blob"></div>
+        <div class="aurora-blob"></div>
+    </div>
+
+    <!-- Hearts & Sparkle Canvas -->
+    <canvas id="canvas"></canvas>
+
+    <!-- Main Center Content -->
+    <div class="center-wrapper">
+        <div class="glow-ring"></div>
+        <div class="big-heart">❤️</div>
+        <div class="main-title">My Love</div>
+        <div class="subtitle">Adeesha &amp; 🌹H</div>
+    </div>
+
+    <!-- Bottom romantic message -->
+    <div class="bottom-msg">💌 You are my every heartbeat... 💌</div>
+
+    <script>
+        // ===== Canvas Heart & Sparkle System =====
+        const canvas = document.getElementById('canvas');
+        const ctx = canvas.getContext('2d');
+
+        function resize() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        resize();
+        window.addEventListener('resize', resize);
+
+        const particles = [];
+
+        class Particle {
+            constructor(type) {
+                this.type = type; // 'heart' | 'sparkle'
+                this.reset();
+            }
+
+            reset() {
+                this.x = Math.random() * canvas.width;
+                this.y = -40;
+                this.size = Math.random() * 18 + 8;
+                this.speed = Math.random() * 1.5 + 0.6;
+                this.opacity = Math.random() * 0.6 + 0.4;
+                this.swing = Math.random() * 2 - 1;
+                this.swingSpd = Math.random() * 0.02 + 0.01;
+                this.angle = 0;
+                this.rotSpd = (Math.random() - 0.5) * 0.04;
+                this.hue = Math.random() * 40 + 340; // red-pink range
+            }
+
+            update() {
+                this.y += this.speed;
+                this.x += Math.sin(this.angle) * this.swing;
+                this.angle += this.swingSpd;
+                this.opacity -= 0.0008;
+                if (this.y > canvas.height + 50 || this.opacity <= 0) {
+                    this.reset();
+                }
+            }
+
+            drawHeart() {
+                ctx.save();
+                ctx.translate(this.x, this.y);
+                ctx.rotate(this.rotSpd * 20);
+                ctx.globalAlpha = this.opacity;
+                const s = this.size;
+                ctx.beginPath();
+                ctx.moveTo(0, -s * 0.3);
+                ctx.bezierCurveTo(s * 0.5, -s, s, -s * 0.3, 0, s * 0.5);
+                ctx.bezierCurveTo(-s, -s * 0.3, -s * 0.5, -s, 0, -s * 0.3);
+                ctx.fillStyle = `hsl(${this.hue}, 100%, 60%)`;
+                ctx.shadowColor = `hsl(${this.hue}, 100%, 60%)`;
+                ctx.shadowBlur = 12;
+                ctx.fill();
+                ctx.restore();
+            }
+
+            drawSparkle() {
+                ctx.save();
+                ctx.translate(this.x, this.y);
+                ctx.globalAlpha = this.opacity;
+                ctx.rotate(this.rotSpd * 30);
+                const r = this.size * 0.5;
+                ctx.shadowColor = `hsl(${this.hue}, 100%, 80%)`;
+                ctx.shadowBlur = 8;
+                ctx.fillStyle = `hsl(${this.hue}, 100%, 80%)`;
+                for (let i = 0; i < 4; i++) {
+                    ctx.beginPath();
+                    ctx.ellipse(0, 0, r, r * 0.2, (Math.PI / 2) * i, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+                ctx.restore();
+            }
+
+            draw() {
+                if (this.type === 'heart') this.drawHeart();
+                else this.drawSparkle();
+            }
+        }
+
+        // Populate particles
+        for (let i = 0; i < 60; i++) {
+            const p = new Particle(i % 3 === 0 ? 'sparkle' : 'heart');
+            p.y = Math.random() * canvas.height; // start spread across screen
+            particles.push(p);
+        }
+
+        function animate() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            particles.forEach(p => { p.update(); p.draw(); });
+            requestAnimationFrame(animate);
+        }
+        animate();
+
+        // ===== Floating Emoji on Click / Touch =====
+        const emojis = ['💖', '💕', '🌹', '✨', '💗', '💝', '🌸', '💞', '🦋'];
+
+        function spawnEmoji(x, y) {
+            const el = document.createElement('div');
+            el.className = 'float-emoji';
+            el.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+            el.style.left = x + 'px';
+            el.style.top = y + 'px';
+            el.style.animationDuration = (Math.random() * 2 + 2) + 's';
+            document.body.appendChild(el);
+            el.addEventListener('animationend', () => el.remove());
+        }
+
+        document.addEventListener('click', e => {
+            for (let i = 0; i < 5; i++) {
+                setTimeout(() => {
+                    spawnEmoji(
+                        e.clientX + (Math.random() - 0.5) * 60,
+                        e.clientY + (Math.random() - 0.5) * 60
+                    );
+                }, i * 80);
+            }
+        });
+
+        document.addEventListener('touchstart', e => {
+            Array.from(e.touches).forEach(t => {
+                for (let i = 0; i < 5; i++) {
+                    setTimeout(() => {
+                        spawnEmoji(
+                            t.clientX + (Math.random() - 0.5) * 60,
+                            t.clientY + (Math.random() - 0.5) * 60
+                        );
+                    }, i * 80);
+                }
+            });
+        });
+
+        // ===== Bottom Message Rotation =====
+        const messages = [
+            "💌 You are my every heartbeat... 💌",
+            "🌹 Every moment with you is magic 🌹",
+            "💖 You make my world complete 💖",
+            "✨ My heart belongs to you ✨",
+            "🌸 I love you more than words can say 🌸",
+        ];
+        let msgIdx = 0;
+        const msgEl = document.querySelector('.bottom-msg');
+        setInterval(() => {
+            msgIdx = (msgIdx + 1) % messages.length;
+            msgEl.style.opacity = 0;
+            setTimeout(() => {
+                msgEl.textContent = messages[msgIdx];
+                msgEl.style.opacity = 1;
+            }, 600);
+        }, 4000);
+    </script>
+</body>
+
+</html>

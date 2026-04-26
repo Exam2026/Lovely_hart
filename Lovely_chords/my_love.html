@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Love</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: #050505; /* අඳුරු පසුබිම (Dark Background) */
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        .center-text {
+            font-size: 15vw; /* ජංගම දුරකථන තිරයට අනුව ප්‍රමාණය වෙනස් වේ */
+            font-weight: 800;
+            color: #ff2a5f;
+            text-align: center;
+            text-shadow: 0 0 30px rgba(255, 42, 95, 0.8), 0 0 60px rgba(255, 42, 95, 0.5);
+            animation: pulse 2s infinite alternate;
+            z-index: 10;
+        }
+
+        /* පරිගණක වැනි විශාල තිර සඳහා */
+        @media (min-width: 768px) {
+            .center-text {
+                font-size: 6rem; 
+            }
+        }
+
+        /* Glow එක වැඩි අඩු වන කලාසටහන */
+        @keyframes pulse {
+            0% { transform: scale(1); text-shadow: 0 0 20px rgba(255, 42, 95, 0.8); }
+            100% { transform: scale(1.1); text-shadow: 0 0 40px rgba(255, 42, 95, 1), 0 0 80px rgba(255, 42, 95, 0.8); }
+        }
+
+        .heart-container {
+            position: absolute;
+            top: -10vh;
+            z-index: 1;
+            animation: fall linear forwards;
+            opacity: 0.9;
+            filter: drop-shadow(0 0 10px rgba(255, 0, 0, 0.5));
+        }
+
+        @keyframes fall {
+            0% { transform: translateY(-10vh) rotate(-10deg); }
+            100% { transform: translateY(110vh) rotate(10deg); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="center-text">My Love ❤️</div>
+
+    <script>
+        // ලස්සන රෝස සහ රතු වර්ණ
+        const colors = ['#ff0000', '#ff4d4d', '#ff3366', '#ff6699', '#ff1a75'];
+
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('heart-container');
+            
+            // අහඹු වර්ණයක් තේරීම
+            const color = colors[Math.floor(Math.random() * colors.length)];
+            
+            // ලස්සනම Heart Shape එකක් SVG මගින් සැකසීම
+            heart.innerHTML = `<svg viewBox="0 0 32 29.6" width="35" height="35">
+                <path d="M23.6,0c-3.4,0-6.3,2.7-7.6,5.6C14.7,2.7,11.8,0,8.4,0C3.8,0,0,3.8,0,8.4c0,9.4,9.5,11.9,16,21.2
+                c6.1-9.3,16-12.1,16-21.2C32,3.8,28.2,0,23.6,0z" fill="${color}"/>
+            </svg>`;
+            
+            // අහඹු ස්ථානවලින් පහළට වැටීම
+            heart.style.left = Math.random() * 100 + 'vw';
+            
+            // පහතට වැටෙන වේගය වෙනස් කිරීම (තත්පර 3 - 7 අතර)
+            const duration = Math.random() * 4 + 3;
+            heart.style.animationDuration = duration + 's'; 
+            
+            // Heart එකේ ප්‍රමාණය වෙනස් කිරීම
+            const scale = Math.random() * 1.5 + 0.5;
+            heart.querySelector('svg').style.transform = `scale(${scale})`;
+
+            document.body.appendChild(heart);
+
+            // තිරයෙන් පහළට ගිය පසු ඉවත් කිරීම
+            setTimeout(() => {
+                heart.remove();
+            }, duration * 1000);
+        }
+
+        // මිලි තත්පර 200න් 200ට අලුතෙන් Heart එකක් සැකසීම
+        setInterval(createHeart, 200);
+    </script>
+</body>
+</html>
